@@ -18,4 +18,10 @@ npm run typecheck
 npm run build
 ```
 
+## Cloudflare Workers
+
+Use `npm run build` as the build command and `npx wrangler deploy` as the deploy command. Wrangler can set up the OpenNext Cloudflare adapter on the first deployment.
+
+Production builds use `.next`, the output directory expected by OpenNext. Local development uses `.next-dev` so a running development preview does not conflict with production builds on Windows.
+
 The abstract coffee scenes are built procedurally in `components/CoffeeCanvas.tsx`. Recipe types and compatible drink styles are in `lib/recipe.ts`, the six scroll-driven choices are in `app/page.tsx`, and the responsive styling is in `app/globals.css`.
