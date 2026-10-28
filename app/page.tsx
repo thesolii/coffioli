@@ -67,7 +67,11 @@ export default function Home() {
     let frame = 0;
     const update = () => {
       const sections = [...document.querySelectorAll<HTMLElement>(".chapter")];
-      const position = window.scrollY + window.innerHeight * 0.5;
+      const preview = document.querySelector<HTMLElement>(".visual-stage");
+      const stacked = window.matchMedia("(max-width: 900px)").matches;
+      const contentTop = stacked ? document.querySelector<HTMLElement>(".site-header")?.getBoundingClientRect().bottom ?? 0 : 0;
+      const contentBottom = stacked && preview ? preview.getBoundingClientRect().top : window.innerHeight;
+      const position = window.scrollY + contentTop + (contentBottom - contentTop) * 0.5;
       const centers = sections.map((section) => section.getBoundingClientRect().top + window.scrollY + section.offsetHeight * 0.5);
       let value = 0;
       for (let index = 0; index < centers.length - 1; index++) {
